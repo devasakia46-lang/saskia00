@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Butterpuff :: Mini Bakery Shop</title>
+
+  <!-- External Style Sheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ================= NAVBAR ================= -->
+  <header class="navbar">
+    <div class="container nav-container">
+      <a href="#home" class="brand">
+        <span class="brand-name">Butterpuff</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#products">Products</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="cart-btn" onclick="toggleCart()" aria-label="Buka keranjang">
+          <span class="cart-icon" aria-hidden="true">&#128722;</span>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button type="button" class="menu-toggle" onclick="toggleMenu()" aria-label="Buka menu">
+          &#9776;
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="home" class="hero">
+    <div class="container hero-container">
+      <div class="hero-text">
+        <span class="hero-badge">Small Batch Bakery</span>
+        <h1>Butterpuff — Hangatnya Roti Lembut, Siap Temani Harimu</h1>
+        <h2 class="hero-subtitle"><i>Fresh oven</i> setiap pagi, lembut di tiap gigitan</h2>
+        <p>
+          <b>Roti dan pastry rumahan</b> yang dibuat <i>fresh per batch</i>,<br>
+          pas untuk sarapan, hampers, atau camilan sore.
+        </p>
+
+        <div class="hero-cta-group">
+          <a href="#products" class="btn btn-primary">Shop Now</a>
+          <a href="#about" class="btn btn-outline">Lihat Proses Baking</a>
+        </div>
+      </div>
+
+      <div class="hero-image-wrap">
+        <img
+          src="images/banner.jpg"
+          alt="Banner Utama Butterpuff"
+          class="hero-image"
+          onerror="this.style.backgroundColor='var(--accent-color)';"
+        >
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCT SECTION ================= -->
+  <section id="products" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Our Bakery Menu</h2>
+        <p>Pilih roti favoritmu dan masukkan ke keranjang belanja.</p>
+      </div>
+
+      <!-- Daftar produk di-render dari script.js -->
+      <div class="product-grid" id="productGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= ABOUT SECTION ================= -->
+  <section id="about" class="section section-alt">
+    <div class="container about-container">
+      <div class="about-image-wrap">
+        <video
+          class="about-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          controls
+          poster="images/about.jpg"
+        >
+          <source src="videos/baking.mp4" type="video/mp4">
+          Browser Anda tidak mendukung pemutar video HTML5.
+        </video>
+        <p class="video-caption">
+          Proses baking Butterpuff (klik kontrol video untuk memutar atau menjeda).
+        </p>
+      </div>
+
+      <div class="about-text">
+        <span class="section-tag">About Us</span>
+        <h2>Cerita di Balik Setiap Puff</h2>
+        <p>
+          Butterpuff lahir dari kebiasaan sederhana: bikin roti yang enak dibagi bareng teman dan keluarga.
+        </p>
+        <p>
+          Kami memproduksi roti dalam jumlah terbatas setiap hari agar tetap empuk saat sampai—cocok
+          untuk stok mingguan maupun pesanan acara.
+        </p>
+      </div>
+    </div>
+
+    <!-- Form saran / request memanjang selebar kontainer halaman -->
+    <div class="container">
+      <form class="about-note-form about-note-form-wide" onsubmit="sendAboutNote(event)">
+        <label for="aboutTopic">Request Pesanan</label>
+        <select id="aboutTopic" name="topic">
+          <option value="Request Varian" selected>Request varian roti</option>
+          <option value="Pesanan Acara">Pesanan box acara</option>
+          <option value="Saran Rasa">Saran &amp; masukan</option>
+        </select>
+
+        <label for="aboutMsg">Catatan singkat</label>
+        <textarea
+          id="aboutMsg"
+          name="message"
+          rows="3"
+          placeholder="Tulis request rasa atau jadwal acara kamu..."
+          required
+        ></textarea>
+
+        <div class="about-form-actions">
+          <button type="submit" class="btn btn-primary">Kirim ke WhatsApp</button>
+          <button type="reset" class="btn btn-outline">Reset</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= CONTACT SECTION ================= -->
+  <section id="contact" class="section">
+    <div class="container">
+      <div class="section-header">
+        <h2>Contact Us</h2>
+        <p>Ada pertanyaan atau mau pesan? Hubungi Butterpuff langsung.</p>
+      </div>
+
+      <div class="contact-card">
+        <div class="contact-info">
+          <div class="contact-item">
+            <h3>WhatsApp</h3>
+            <p id="displayPhone">0812-3456-7890</p>
+          </div>
+          <div class="contact-item">
+            <h3>Instagram</h3>
+            <p><a href="https://instagram.com/butterpuff.id" target="_blank" rel="noopener noreferrer">@butterpuff.id</a></p>
+          </div>
+          <div class="contact-item">
+            <h3>Alamat Toko</h3>
+            <p>Jl.Bakpao No. 13, Kota Bekasi</p>
+          </div>
+        </div>
+
+        <div class="contact-action">
+          <a href="#" id="contactWaBtn" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
+            Chat via WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-container">
+      <div>
+        <h3 class="footer-brand">Butterpuff</h3>
+        <p class="footer-copy">&copy; 2027 Butterpuff. All rights reserved.</p>
+      </div>
+
+      <div class="footer-socials">
+        <a href="https://instagram.com/butterpuff.id" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://tiktok.com/@butterpuff.id" target="_blank" rel="noopener noreferrer">TikTok</a>
+        <a href="#" id="footerWaLink" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= SHOPPING CART PANEL ================= -->
+  <div class="cart-overlay" id="cartOverlay" onclick="toggleCart()"></div>
+
+  <aside class="cart-panel" id="cartPanel" aria-label="Keranjang Belanja">
+    <div class="cart-header">
+      <h2>Keranjang Belanja</h2>
+      <button type="button" class="close-cart" onclick="toggleCart()" aria-label="Tutup keranjang">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p class="cart-empty">Keranjang masih kosong.</p>
+    </div>
+
+    <div class="cart-footer">
+      <div class="cart-total-row">
+        <span>Total</span>
+        <strong id="cartTotal">Rp 0</strong>
+      </div>
+      <button type="button" class="btn btn-primary btn-block" onclick="checkoutWhatsApp()">
+        Pesan via WhatsApp
+      </button>
+      <button type="button" class="btn btn-outline btn-block" onclick="clearCart()">
+        Kosongkan Keranjang
+      </button>
+    </div>
+  </aside>
+
+  <!-- Audio latar belakang & tombol kontrol -->
+  <audio id="bgAudio" loop preload="none">
+    <source src="audio/bakery.mp3" type="audio/mpeg">
+    Browser Anda tidak mendukung elemen audio HTML5.
+  </audio>
+
+  <button
+    type="button"
+    class="audio-toggle-btn"
+    id="audioToggleBtn"
+    onclick="toggleBgAudio()"
+    aria-pressed="false"
+  >
+    Music: Off
+  </button>
+
+  <!-- Notifikasi toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
